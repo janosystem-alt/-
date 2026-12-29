@@ -25,32 +25,38 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Accept Android SDK licenses
+      - name: Configure Android SDK and licenses
+        shell: bash
         run: |
+          set +o pipefail
           SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
-          SDKMANAGER=""
           if [ -x "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]; then
             SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
           else
-            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -maxdepth 3 -name sdkmanager -type f | sort -V | tail -n 1)"
+            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -maxdepth 3 -name sdkmanager -type f 2>/dev/null | sort -V | tail -n 1)"
           fi
-          echo "Using sdkmanager: $SDKMANAGER"
-          yes | "$SDKMANAGER" --licenses >/dev/null || true
-          "$SDKMANAGER" --install "platform-tools" || true
+          echo "SDK_ROOT=$SDK_ROOT"
+          echo "SDKMANAGER=$SDKMANAGER"
+          if [ -n "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+            "$SDKMANAGER" --install "platform-tools" || true
+          fi
+          set -o pipefail
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Ensure debug keystore exists
+        shell: bash
         run: |
           if [ -f "debug.keystore" ]; then
             echo "debug.keystore already present"
-          elif [ -f "debug.keystore.base64" ]; then
-            echo "Decoding debug.keystore from debug.keystore.base64"
-            base64 -d debug.keystore.base64 > debug.keystore
+          elif [ -f "debug.keystore.base64" ] && tr -d '[:space:]' < debug.keystore.base64 | base64 -d > debug.keystore 2>/dev/null && [ -s "debug.keystore" ]; then
+            echo "Decoded debug.keystore from debug.keystore.base64"
           else
+            rm -f debug.keystore
             echo "Generating debug.keystore"
             keytool -genkeypair -v \
               -keystore debug.keystore \
@@ -67,12 +73,15 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
+        run: ./gradlew :app:assembleDebug --no-daemon --no-configuration-cache --stacktrace
+
+      - name: List generated APKs
+        run: find app/build/outputs/apk -type f -name "*.apk" || true
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: AirplaneScheduler-APK
-          path: app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/**/*.apk
           if-no-files-found: error
           retention-days: 30
