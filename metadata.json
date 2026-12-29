@@ -1,0 +1,6 @@
+{
+  "name": "زمان‌بند پرواز",
+  "description": "برنامه زمان‌بندی هوشمند برای فعال و غیرفعال کردن حالت پرواز در اندروید ۷ به بالا",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

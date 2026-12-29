@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">زمان‌بند پرواز</string>
+    <string name="accessibility_service_label">زمان‌بند حالت پرواز</string>
+    <string name="accessibility_service_description">این سرویس فقط در زمان اجرای برنامه‌های زمان‌بندی شده شما، صفحه تنظیمات حالت پرواز را باز می‌کند و کلید آن را روشن یا خاموش می‌کند. هیچ اطلاعات شخصی جمع‌آوری نمی‌شود.</string>
+
+    <string name="nav_schedules">زمان‌بندی</string>
+    <string name="nav_history">تاریخچه</string>
+    <string name="nav_settings">تنظیمات</string>
+
+    <string name="status_airplane_on">حالت پرواز فعال است</string>
+    <string name="status_airplane_off">حالت پرواز غیرفعال است</string>
+    <string name="open_airplane_settings">تنظیمات پرواز</string>
+
+    <string name="method_root">اجرا با دسترسی روت</string>
+    <string name="method_accessibility">اجرا با سرویس دسترسی‌پذیری</string>
+    <string name="method_secure_settings">اجرا با مجوز ADB</string>
+    <string name="method_notification">حالت اعلان هوشمند</string>
+
+    <string name="notification_channel_alarms_name">اعلان‌های زمان‌بندی پرواز</string>
+    <string name="notification_channel_alarms_desc">اعلان فعال و غیرفعال شدن حالت پرواز در زمان تعیین شده</string>
+    <string name="notification_channel_result_name">نتیجه اجرا</string>
+    <string name="notification_channel_result_desc">گزارش وضعیت تغییر خودکار حالت پرواز</string>
+
+    <string name="add_schedule">افزودن برنامه</string>
+    <string name="edit_schedule">ویرایش برنامه</string>
+    <string name="quick_timer_title">تایمر سریع</string>
+    <string name="schedules_section_title">برنامه‌های من</string>
+    <string name="empty_schedules_title">هنوز برنامه‌ای نساخته‌اید</string>
+    <string name="empty_schedules_subtitle">با لمس دکمه افزودن، ساعت روشن و خاموش شدن خودکار حالت پرواز را تنظیم کنید.</string>
+
+    <string name="history_empty_title">تاریخچه‌ای ثبت نشده است</string>
+    <string name="history_empty_subtitle">پس از اجرای اولین زمان‌بندی یا تست زنده، گزارش دقیق آن اینجا نمایش داده می‌شود.</string>
+    <string name="clear_history">پاک کردن تاریخچه</string>
+
+    <string name="cancel">انصراف</string>
+    <string name="save">ذخیره برنامه</string>
+    <string name="delete">حذف</string>
+    <string name="confirm">تایید</string>
+    <string name="copy_command">کپی دستور</string>
+    <string name="command_copied">دستور ADB کپی شد</string>
+    <string name="check_again">بررسی مجدد</string>
+    <string name="enable">فعال‌سازی</string>
+    <string name="test_turn_on">تست روشن کردن</string>
+    <string name="test_turn_off">تست خاموش کردن</string>
+</resources>
